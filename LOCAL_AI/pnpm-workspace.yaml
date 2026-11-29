@@ -1,0 +1,12 @@
+allowBuilds:
+  # Electron 45 第一次运行时会自己下载可执行文件，electron-builder 打包时也会下载自己的副本，不需要安装脚本
+  electron: false
+  # 只用于 Squirrel 安装包格式，本项目用 NSIS，不需要
+  electron-winstaller: false
+  onnxruntime-node: false
+  protobufjs: false
+
+overrides:
+  # electron-builder 26.18 声明依赖 @electron/get ^3.0.0，但代码用到了 3.1.0 才有的 ElectronDownloadCacheMode；
+  # pnpm 解析成 3.0.0 时打包会报「Cannot read properties of undefined (reading 'ReadWrite')」
+  app-builder-lib>@electron/get: 3.1.0

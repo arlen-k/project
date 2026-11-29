@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+.vite
+# 桌面版打包的中间文件和安装包
+.electron-app
+release

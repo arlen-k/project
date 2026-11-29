@@ -1,0 +1,64 @@
+# 桌面版打包配置（electron-builder 26.18）。运行 pnpm electron:pack，说明见 GUIDE.md「桌面版（exe）」一节。
+appId: com.localmind.desktop
+productName: LocalMind
+copyright: Copyright © 2026 LocalMind
+
+directories:
+  # 由 scripts/electron-stage.mjs 生成：只含 main.js、dist/ 和一个没有依赖的 package.json，
+  # 这样前端依赖（已被 Vite 打包）不会被重复塞进安装包
+  app: .electron-app
+  output: release
+  buildResources: build
+
+files:
+  - "**/*"
+  - "!**/*.map"
+  # electron-builder 会顺着 pnpm-lock.yaml 找到项目根目录，把前端依赖整个塞进来（实测 app.asar 271 MB）；
+  # 这些依赖已经被 Vite 打包进 dist，这里显式排除
+  - "!node_modules/**/*"
+asar: true
+# 没有原生模块，不需要重新编译
+npmRebuild: false
+nodeGypRebuild: false
+# 只保留中英文界面资源，安装包小几十 MB
+electronLanguages: [zh-CN, en-US]
+
+# 新版 Windows 工具包：旧版压缩包里有 macOS 符号链接，非管理员账号解压会失败
+toolsets:
+  winCodeSign: "1.1.0"
+
+# Electron 安全开关：禁止把本程序当作 Node.js 运行、禁止用环境变量或命令行注入 Node 参数、
+# 只从 app.asar 加载代码并校验它没被篡改、file:// 不再拥有额外权限（本应用不用 file://）
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+  enableEmbeddedAsarIntegrityValidation: true
+  grantFileProtocolExtraPrivileges: false
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.png
+
+nsis:
+  oneClick: false
+  # 装在当前用户目录下，不需要管理员权限（build/installer.nsh 里隐藏了「为所有用户安装」的选项页）
+  perMachine: false
+  allowElevation: false
+  include: build/installer.nsh
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: LocalMind
+  # 按系统语言自动选择，中文系统显示中文安装界面
+  installerLanguages: [zh_CN, en_US]
+  language: "2052"
+  # 卸载时保留模型缓存和对话记录（%LOCALAPPDATA%\LocalMind），重装后不用重新下载
+  deleteAppDataOnUninstall: false
+  artifactName: LocalMind-Setup-${version}.${ext}
+
+portable:
+  artifactName: LocalMind-Portable-${version}.${ext}
