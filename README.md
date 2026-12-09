@@ -1,75 +1,52 @@
-# 电影网系统管理 分为三个端 ： pc电脑端、 后台系统、 服务系统 
- 在线观看：http://tv.arlen.top
- 后台系统：http://tv.arlen.top:8081/#/login
- 可视化后台管理，一键式脚本自动化部署抓取，自动化部署linux，给你高大上的操作体验
-（仓库为综合类型,研究学习项目，主要放置有意思的代码，感兴趣的朋友可以下载看看）
+# 项目集合说明
 
-![image](https://user-images.githubusercontent.com/31032218/147064836-b0e3f2cd-2b0c-48a0-b613-62b18c445329.png)
-![image](https://user-images.githubusercontent.com/31032218/147064848-d3ba56b3-5f08-47a1-ab2a-7d9ac8a695c5.png)
+本目录是一个包含多个独立子项目的开发与学习仓库，主要涵盖本地 AI 知识库、纯浏览器端侧 AI 应用，以及电影网站前后端系统。
 
-主要涉及技术：
+## 子项目概览
 
-    1.后端：python + flask + flask-sqlalchemy + requests +  Blueprint + tornado
-    2.前端：vue + element + sass + axios + vuex + echarts +  Tinymce +webpack
-    3.电影web： Bootstrap + Jq + ajax + css + h5
-    4.前端自动化部署：node + shelljs + ssh2-sftp-client  + nginx
-    5.爬虫：selenium + BeautifulSoup4 + requests
+| 子项目 | 类型 | 功能 |
+|---|---|---|
+| [`RAG知识库/`](RAG知识库/) | Python + Next.js 知识库系统 | 支持多知识库、文档解析与 OCR、结构化切片、混合检索、重排序、流式问答及智能客服 |
+| [`LOCAL_AI/`](LOCAL_AI/) | React + WebAssembly + WebGPU 应用 | 在浏览器中运行本地大模型与向量检索，支持文档处理、RAG 和 Electron 桌面端 |
+| [`电影网前后端一套/`](电影网前后端一套/) | Flask + Vue 电影站系统 | 包含电影展示端、后台管理端、Python 后端接口、爬虫及自动化部署脚本 |
 
-# 一、仓库项目 python-sys （安装python环境）
+## RAG 知识库
 
- 1.为python编写的后台服务，涉及电影网站pc端页面model和电影网站后台系统的所有前端接口。
+`RAG知识库/` 是分为前后端的智能问答与客服系统：
 
- 2.项目框架可以二次开发，在此token的登录劫持和过期设置都已经通过配置文件提取在 config文件里面,后台系统和前端访问的代码皆已分离
+- 后端使用 FastAPI、LangChain LCEL、Chroma、BM25 和 BGE-M3。
+- 支持 PDF、Word、Excel、CSV、PPT、HTML、文本及图片等资料导入。
+- 提供向量检索、关键词检索、问题改写、重排序和流式回答。
+- 支持多知识库、多客服实例、问答库、客服记录、留言及后台登录。
+- 前端使用 Next.js 16、React 19、Vercel AI SDK 和 Tailwind CSS。
 
- 3.下载 ：pip install -r common/requirements.txt 
+启动入口与详细说明见 [`RAG知识库/README.md`](RAG知识库/README.md)。
 
- 4.下载：pip install -i https://pypi.douban.com/simple virtualenvwrapper-win   此方式可以快速下载插件
+## 本地端侧 AI
 
- 5.启动服务项目：python manager.py runserver 项目启动后建议用 nginx 做反向代理配置
+`LOCAL_AI/` 是面向浏览器的本地 AI 应用：
 
- 6.卸载：pip uninstall -r modules.txt -y
- 
- 7. 配置数据库时候，注意修改config/local_setting.py  里面的SQLALCHEMY_DATABASE_URI 这里 是整个后端项目的数据库配置，修改即可
+- 使用 React 19、TypeScript、Vite 和 Tailwind CSS 构建。
+- 基于 WebGPU 和 WebLLM 在用户设备上运行量化大模型。
+- 使用 Transformers.js、ONNX Runtime Web、Orama 和 IndexedDB 等技术实现嵌入、检索与缓存。
+- 支持 Web Worker、文档解析、流式对话、Markdown 和数学公式渲染。
+- 可通过 Electron 打包为桌面应用。
 
- 目录介绍：
-    common 数据库model  
-    config 环境配置  
-    controllers 业务代码逻辑  
-    interceptors 前端访问拦截器  
-    jobs 爬虫脚本存放
-    static pc访问端模板 js方法集合库  
-    templates pc访问端模板  
+启动与环境说明见 [`LOCAL_AI/readme.md`](LOCAL_AI/readme.md)，打包说明见 [`LOCAL_AI/GUIDE.md`](LOCAL_AI/GUIDE.md)。
 
-# 二、仓库项目 vue-web-sys （安装node环境）
+## 电影网前后端系统
 
- 1.项目为电影网站的后台管理系统，主要有电影的增删改查，账号登录。后期涉及的数据统计和博客的文章发布等功能，接口都在逐步完善中。
+`电影网前后端一套/` 是一个完整的电影网站项目：
 
- 2.拉取项目 后 安装启动项目的依赖  安装淘宝镜像 npm i -g cnpm --registry=https://registry.npm.taobao.org
+- `python-sys/` 提供 Flask 后端、数据库模型、业务接口、模板和爬虫任务。
+- `vue-web-sys/` 提供电影数据管理、账号登录和后台可视化界面。
+- 包含 Selenium、BeautifulSoup 和 Requests 爬虫脚本。
+- 包含数据库脚本、Nginx 配置和前端部署相关工具。
 
- 3.执行 cnpm i   
+详细说明见 [`电影网前后端一套/README.md`](电影网前后端一套/README.md)。
 
- 4.启动项目 npm run serve 进入 login 页面登录 账号密码默认可查看
+## 仓库特点
 
- 5.新增部署自动化部署脚本  upload config 自行配置服务器 npm run upload 自动提交
-
- 目录介绍：
-    api 接口库  
-    assets 图片和初始全局样式  
-    components 组件库  
-    router 路由  
-    store 状态管理器  
-    utils 方法库  
-    views 业务代码处和测试代码集合处  
-
-# 三、爬虫脚本 python
-1、爬虫脚本为python ，核心采用技术 selenium + BeautifulSoup4 + requests 
-2、selenium 需要配置本地环境 采用 windows版本，这个可用于自动化测试脚本使用，配置好了 ，使用起来非常酷炫。 
-3、本地驱动文件我已经 放入 python-sys/jobs chromedriver.exe，使用需要配置这个环境，本脚本采用谷歌 ，记得下载谷歌浏览器。
-4、爬虫的网站来源网络随便找的 电影网，但是资源非常不错（注意：仅仅用于学习，注意爬虫动态抓取的时间控制，不要把人家服务器搞崩了）。
-
-# nginx
- 配置文件放在utils 各位使用者需要自行下载nginx在各自的环境版本，配置参考我的即可，使用和启动方式需要百度自行学习
- 
-# 更新 2021.12.30 版本会不间断更新~   
-
-（路漫漫其修远兮，吾将上下而求索）
+- 覆盖大模型问答、知识库检索、本地端侧推理和传统 Web 全栈开发。
+- 服务端与浏览器端方案并存，便于对比云端 API、本地模型和纯前端推理。
+- 多个子项目互相独立，可根据实际需求单独运行或二次开发。
