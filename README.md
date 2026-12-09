@@ -1,52 +1,128 @@
-# 项目集合说明
+# 企业级 AI 与全栈应用平台
 
-本目录是一个包含多个独立子项目的开发与学习仓库，主要涵盖本地 AI 知识库、纯浏览器端侧 AI 应用，以及电影网站前后端系统。
+> 面向知识管理、端侧智能、数据平台与互联网应用场景的工程化项目集合。
 
-## 子项目概览
+本仓库围绕企业实际问题构建了三类核心能力：  
+**RAG 知识库问答与智能客服、本地端侧 AI 推理、影视数据平台与自动化工程**。项目覆盖后端服务、前端交互、模型调用、向量检索、数据解析、浏览器推理及桌面端交付，兼顾工程落地与技术探索。
 
-| 子项目 | 类型 | 功能 |
+## 核心能力
+
+| 能力域 | 核心能力 | 工程价值 |
 |---|---|---|
-| [`RAG知识库/`](RAG知识库/) | Python + Next.js 知识库系统 | 支持多知识库、文档解析与 OCR、结构化切片、混合检索、重排序、流式问答及智能客服 |
-| [`LOCAL_AI/`](LOCAL_AI/) | React + WebAssembly + WebGPU 应用 | 在浏览器中运行本地大模型与向量检索，支持文档处理、RAG 和 Electron 桌面端 |
-| [`电影网前后端一套/`](电影网前后端一套/) | Flask + Vue 电影站系统 | 包含电影展示端、后台管理端、Python 后端接口、爬虫及自动化部署脚本 |
+| 企业知识库 | 多知识库、文档解析、OCR、结构化切片、混合检索、重排序、流式问答 | 将非结构化资料转化为可检索、可引用、可持续更新的知识资产 |
+| 智能客服 | 多客服实例、语义问答库、知识库问答、对话记录、留言与人工转接 | 降低重复咨询成本，并支持业务知识的集中治理 |
+| 端侧 AI | 浏览器端大模型推理、Web Worker、WebGPU、本地向量检索、离线缓存 | 实现低延迟、隐私友好的浏览器端智能应用 |
+| 全栈数据平台 | 前后端分离、后台管理、爬虫采集、数据统计、自动化部署 | 打通数据采集、处理、展示与运维交付链路 |
 
-## RAG 知识库
+## 系统架构
 
-`RAG知识库/` 是分为前后端的智能问答与客服系统：
+```mermaid
+flowchart LR
+    A["用户与业务端"] --> B["Next.js / React / Vue"]
+    B --> C["FastAPI / Flask 服务层"]
+    C --> D["文档解析与结构化切片"]
+    D --> E["Embedding 与向量化"]
+    E --> F["Chroma / BM25 混合检索"]
+    F --> G["Reranker 重排序"]
+    G --> H["大模型流式回答"]
+    H --> I["引用、客服、会话与反馈"]
 
-- 后端使用 FastAPI、LangChain LCEL、Chroma、BM25 和 BGE-M3。
-- 支持 PDF、Word、Excel、CSV、PPT、HTML、文本及图片等资料导入。
-- 提供向量检索、关键词检索、问题改写、重排序和流式回答。
-- 支持多知识库、多客服实例、问答库、客服记录、留言及后台登录。
-- 前端使用 Next.js 16、React 19、Vercel AI SDK 和 Tailwind CSS。
+    J["浏览器端应用"] --> K["Web Worker"]
+    K --> L["WebGPU / WebAssembly"]
+    L --> M["本地模型与 Orama"]
+```
 
-启动入口与详细说明见 [`RAG知识库/README.md`](RAG知识库/README.md)。
+## 项目组成
 
-## 本地端侧 AI
+| 项目 | 技术栈 | 定位与亮点 |
+|---|---|---|
+| [`RAG知识库/`](RAG知识库/) | Python、FastAPI、LangChain、BGE-M3、Chroma、BM25、Next.js、React | 企业级知识问答系统；支持多知识库、多客服、混合检索、重排序、流式响应及可量化评估 |
+| [`LOCAL_AI/`](LOCAL_AI/) | React 19、TypeScript、Vite、WebLLM、Transformers.js、WebGPU、Electron | 浏览器端本地 AI 平台；支持模型加速、离线缓存、文档处理、RAG 与桌面端封装 |
+| [`电影网前后端一套/`](电影网前后端一套/) | Python、Flask、Vue、MySQL、Selenium、Nginx | 完整影视数据平台；覆盖展示端、后台管理、接口服务、爬虫采集与自动化部署 |
 
-`LOCAL_AI/` 是面向浏览器的本地 AI 应用：
+## 核心亮点
 
-- 使用 React 19、TypeScript、Vite 和 Tailwind CSS 构建。
-- 基于 WebGPU 和 WebLLM 在用户设备上运行量化大模型。
-- 使用 Transformers.js、ONNX Runtime Web、Orama 和 IndexedDB 等技术实现嵌入、检索与缓存。
-- 支持 Web Worker、文档解析、流式对话、Markdown 和数学公式渲染。
-- 可通过 Electron 打包为桌面应用。
+### RAG 检索与知识治理
 
-启动与环境说明见 [`LOCAL_AI/readme.md`](LOCAL_AI/readme.md)，打包说明见 [`LOCAL_AI/GUIDE.md`](LOCAL_AI/GUIDE.md)。
+- 支持 PDF、Word、Excel、CSV、PPT、HTML、文本及图片等多类型资料。
+- 自动处理页眉页脚、章节层级、表格结构与扫描件 OCR。
+- 采用“向量检索 + BM25 + RRF 融合 + 重排序”的多阶段检索链路。
+- 支持追问改写、指定文档检索、低相关度过滤和检索结果来源回溯。
+- 提供知识库隔离、后端数据迁移、临时文件保护及自动化测试。
+- 基于当前评估集完成检索效果量化：MRR 从 **0.848** 提升至 **0.977**，24 道测试题全部回答正确。
 
-## 电影网前后端系统
+### 智能客服与业务落地
 
-`电影网前后端一套/` 是一个完整的电影网站项目：
+- 支持多个独立客服实例，隔离欢迎语、知识库、问答库与业务记录。
+- 问答库命中后直接响应，未命中问题由知识库检索与大模型回答。
+- 无可靠答案时提供兜底话术、相似问题推荐和客户留言转人工能力。
+- 后台页面与接口采用登录控制；客户侧仅开放必要的聊天与留言接口。
 
-- `python-sys/` 提供 Flask 后端、数据库模型、业务接口、模板和爬虫任务。
-- `vue-web-sys/` 提供电影数据管理、账号登录和后台可视化界面。
-- 包含 Selenium、BeautifulSoup 和 Requests 爬虫脚本。
-- 包含数据库脚本、Nginx 配置和前端部署相关工具。
+### 浏览器端与桌面端 AI
 
-详细说明见 [`电影网前后端一套/README.md`](电影网前后端一套/README.md)。
+- 通过 WebGPU 调动设备 GPU，通过 WebAssembly 与 SIMD 提供兼容降级能力。
+- 使用 Web Worker 隔离模型加载、文档解析、向量计算与推理任务。
+- 模型与数据可通过 Cache API、IndexedDB 和 OPFS 持久化缓存。
+- 支持 Markdown、代码高亮、数学公式、流式交互及 Electron 桌面封装。
 
-## 仓库特点
+### 全栈工程能力
 
-- 覆盖大模型问答、知识库检索、本地端侧推理和传统 Web 全栈开发。
-- 服务端与浏览器端方案并存，便于对比云端 API、本地模型和纯前端推理。
-- 多个子项目互相独立，可根据实际需求单独运行或二次开发。
+- 前后端职责清晰，接口、数据模型、配置与业务逻辑分层管理。
+- 支持本地模型与 OpenAI 兼容接口切换，降低供应商绑定风险。
+- 提供一键启动脚本、数据库迁移、部署配置和接口文档。
+- 多项目采用独立配置与依赖，能够按需启动或二次开发。
+
+## 快速入口
+
+- [`RAG 知识库说明`](RAG知识库/README.md)
+- [`RAG 后端说明`](RAG知识库/server/README.md)
+- [`RAG 前端说明`](RAG知识库/web/README.md)
+- [`本地 AI 使用说明`](LOCAL_AI/readme.md)
+- [`本地 AI 打包指南`](LOCAL_AI/GUIDE.md)
+- [`电影网站系统说明`](电影网前后端一套/README.md)
+
+## 技术选型
+
+| 层级 | 技术 |
+|---|---|
+| 前端应用 | Next.js、React、Vue、TypeScript、Vite、Tailwind CSS、Electron |
+| 后端服务 | Python、FastAPI、Flask、LangChain、LangChain LCEL |
+| 检索与存储 | BGE-M3、Chroma、BM25、RRF、bge-reranker、SQLite、MySQL、IndexedDB、Orama |
+| 模型与推理 | DeepSeek、OpenAI 兼容接口、WebLLM、Transformers.js、ONNX Runtime Web |
+| 浏览器能力 | WebGPU、WebAssembly、SIMD、Web Worker、Comlink、Cache API、OPFS |
+| 工程与部署 | Vite、pytest、Node.js、Selenium、Nginx、Docker Compose |
+
+## 运行方式
+
+### RAG 知识库
+
+```bash
+cd RAG知识库/server
+.venv\Scripts\python -m uvicorn api:app --app-dir src --port 8000
+
+cd ../web
+npm install
+npm run dev
+```
+
+详细启动、环境变量、模型切换和评估方式请查看 [`RAG知识库/README.md`](RAG知识库/README.md)。
+
+### 本地端侧 AI
+
+```bash
+cd LOCAL_AI
+pnpm install
+pnpm dev
+```
+
+### 电影网站系统
+
+后端、前端与爬虫的安装和启动方式请查看 [`电影网前后端一套/README.md`](电影网前后端一套/README.md)。
+
+## 工程规划
+
+- 引入统一可观测性平台，完善调用耗时、检索命中率、拒答率和成本统计。
+- 为 RAG 接入更多向量数据库与分布式部署能力。
+- 增加端侧模型自动量化、模型分片下载与断点续传。
+- 增强权限体系、审计日志、数据脱敏与多租户隔离。
+- 建立长期回归评估集，持续优化检索、答案忠实度与业务意图识别。
