@@ -1,0 +1,24 @@
+{"id": "hr-01", "type": "事实", "question": "入职三年有几天年假？", "evidence": ["入职满一年享有 5 天带薪年假"], "reference": "7 天（满一年 5 天，此后每多工作一年加 1 天）"}
+{"id": "hr-02", "type": "事实", "question": "迟到几次开始扣钱？每次扣多少？", "evidence": ["超过 3 次后，每次扣款 50 元"], "reference": "每月允许 3 次 15 分钟以内的迟到，超过 3 次后每次扣 50 元"}
+{"id": "hr-03", "type": "事实", "question": "出差去北京住酒店能报多少钱？", "evidence": ["一线城市（北上广深）：每晚 500 元以内"], "reference": "每晚 500 元以内"}
+{"id": "hr-04", "type": "事实", "question": "请假 5 天需要谁审批？", "evidence": ["5 天以上需 HR 部门会签"], "reference": "需部门负责人审批，并由 HR 部门会签"}
+{"id": "hr-05", "type": "事实", "question": "研发岗位的通讯补贴是多少？", "evidence": ["技术研发岗位每月 200 元"], "reference": "每月 200 元"}
+{"id": "hr-06", "type": "语义", "question": "电脑不小心进水坏了，维修费谁出？", "evidence": ["员工需承担 50% 的维修费"], "reference": "属于人为损坏，员工承担 50% 的维修费"}
+{"id": "hr-07", "type": "语义", "question": "工资每个月几号到账？", "evidence": ["每月 10 日为发薪日"], "reference": "每月 10 日，遇节假日提前到最近的工作日"}
+{"id": "hr-08", "type": "关键词", "question": "来访的客户应该连哪个 WiFi？", "evidence": ["StarSea-Guest"], "reference": "StarSea-Guest（访客网络）"}
+{"id": "hr-09", "type": "事实", "question": "报销金额超过多少需要财务总监审批？", "evidence": ["单笔报销金额超过 5000 元，需财务总监额外审批"], "reference": "单笔超过 5000 元"}
+{"id": "hr-10", "type": "事实", "question": "绩效连续拿几次 A 可以申请晋升？", "evidence": ["连续两次绩效获得 A 及以上"], "reference": "连续两次 A 及以上可发起晋升答辩"}
+{"id": "hr-11", "type": "事实", "question": "男员工陪产假有几天？", "evidence": ["男员工享有 15 天带薪陪产假"], "reference": "15 天带薪陪产假"}
+{"id": "hr-12", "type": "语义", "question": "加班到很晚打车回家能报销吗？", "evidence": ["企业滴滴打车报销，上限 100 元"], "reference": "工作日加班到 21:00 后可用企业滴滴打车报销，上限 100 元"}
+{"id": "mt-01", "type": "多轮", "history": [{"role": "user", "content": "入职一年有几天年假？"}, {"role": "assistant", "content": "入职满一年享有 5 天带薪年假，此后每多工作一年增加 1 天，上限 15 天。"}], "question": "那病假呢？", "evidence": ["每年享有 10 天带薪病假"], "reference": "每年 10 天带薪病假，需三甲医院病假证明"}
+{"id": "mt-02", "type": "多轮", "history": [{"role": "user", "content": "去上海出差住宿标准是多少？"}, {"role": "assistant", "content": "上海属于一线城市，每晚 500 元以内。"}], "question": "那成都呢？", "evidence": ["新一线及省会城市：每晚 400 元以内"], "reference": "成都属于新一线城市，每晚 400 元以内"}
+{"id": "mt-03", "type": "多轮", "history": [{"role": "user", "content": "研发岗位配什么电脑？"}, {"role": "assistant", "content": "研发岗位标配 MacBook Pro 16 寸（M3 Max，32G 内存）或同等配置的 Windows 工作站。"}], "question": "非研发的呢？", "evidence": ["MacBook Air 15寸"], "reference": "MacBook Air 15 寸（16G 内存）"}
+{"id": "mt-04", "type": "多轮", "history": [{"role": "user", "content": "远程办公需要谁审批？"}, {"role": "assistant", "content": "需提前一天在飞书提交远程办公申请，由直属主管审批。"}], "question": "一周最多能几天？", "evidence": ["每周远程办公不得超过 2 天"], "reference": "每周不超过 2 天"}
+{"id": "pdf-01", "type": "关键词", "question": "HD-15A 和 HD-15B 有什么区别？", "evidence": ["仅外壳颜色不一样"], "reference": "只有外壳颜色不同，材质、电路、结构和工艺完全一致"}
+{"id": "pdf-02", "type": "事实", "question": "护肤手柄运行多久会自动关机？", "evidence": ["设备运行 12 分钟后会自动关机"], "reference": "运行 12 分钟后自动关机"}
+{"id": "pdf-03", "type": "表格", "question": "客户需求规格书的文件编号是什么？", "evidence": ["RD-DHF-型号-01-001"], "reference": "RD-DHF-型号-01-001"}
+{"id": "pdf-04", "type": "事实", "question": "护肤手柄发出的红光波长是多少？", "evidence": ["630 纳米的红光"], "reference": "630 纳米"}
+{"id": "pdf-05", "type": "语义", "question": "每个部位建议治疗多长时间？", "evidence": ["建议治疗时间为每个区域", "3 分钟"], "reference": "每个区域 3 分钟，每 3 分钟设备停止震动提示移动手柄"}
+{"id": "pdf-06", "type": "表格", "question": "需求规格书的版本号和生效日期？", "evidence": ["A/0", "2026-01-06"], "reference": "版本 A/0，生效日期 2026-01-06"}
+{"id": "neg-01", "type": "拒答", "question": "公司有健身房补贴吗？", "evidence": [], "reference": "知识库中没有相关内容，应说明没有找到"}
+{"id": "neg-02", "type": "拒答", "question": "试用期一般是几个月？", "evidence": [], "reference": "知识库中没有相关内容，应说明没有找到"}

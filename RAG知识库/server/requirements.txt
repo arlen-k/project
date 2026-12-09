@@ -1,0 +1,27 @@
+# 直接依赖，锁定到已验证可用的版本（升级时一起改、跑一遍 pytest 再提交）
+# 完整的依赖树（含间接依赖）见 requirements.lock.txt：要和开发环境一模一样时用它安装
+langchain==1.4.9
+langchain-core==1.7.6
+langchain-text-splitters==1.1.3
+langchain-deepseek==1.1.1
+langchain-openai==1.7.4          # OpenAI 兼容接口的大模型（LLM_PROVIDER=openai）
+langchain-chroma==1.1.0
+langchain-huggingface==1.2.3
+sentence-transformers==6.2.0
+chromadb==1.5.9
+python-dotenv==1.2.4
+fastapi==0.162.0
+uvicorn==0.54.0
+streamlit==1.67.0
+# 混合检索：中文分词 + BM25 关键词检索
+jieba==0.42.1
+rank-bm25==0.2.2
+# 文档解析：PDF(含表格) / Word / Excel / PPT / HTML
+pdfplumber==0.11.10
+python-docx==1.2.0
+openpyxl==3.1.5
+python-pptx==1.0.2
+beautifulsoup4==4.15.0
+lxml==6.1.3
+# 扫描件、图片 OCR（本地运行）
+rapidocr-onnxruntime==1.4.4

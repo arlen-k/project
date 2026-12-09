@@ -1,0 +1,8 @@
+.venv/
+.env
+chroma_db/
+__pycache__/
+.upload_tmp/
+eval/results/
+data/
+kbs/

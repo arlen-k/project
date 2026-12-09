@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* 中性灰配色：主按钮用前景色（黑/白），不用品牌蓝 */
+:root {
+  --background: #ffffff;
+  --foreground: #0d0d0d;
+  --sidebar: #f9f9f9;
+  --panel: #ffffff;
+  --muted: #6e6e73;
+  --border: #e6e6e6;
+  --border-strong: #c4c4c4;
+  --hover: #f0f0f0;
+  --accent: #2563eb;
+  --bubble-user: #f1f1f1;
+  --primary: #0d0d0d;
+  --primary-foreground: #ffffff;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1a1a1a;
+    --foreground: #ececec;
+    --sidebar: #141414;
+    --panel: #242424;
+    --muted: #9b9b9b;
+    --border: #2f2f2f;
+    --border-strong: #4a4a4a;
+    --hover: #2c2c2c;
+    --accent: #7aa2ff;
+    --bubble-user: #2f2f2f;
+    --primary: #ececec;
+    --primary-foreground: #0d0d0d;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar: var(--sidebar);
+  --color-panel: var(--panel);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-strong: var(--border-strong);
+  --color-hover: var(--hover);
+  --color-accent: var(--accent);
+  --color-bubble-user: var(--bubble-user);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --font-sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* 滚动条 */
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+/* 可以横向滑动但不显示滚动条（顶部菜单在手机上用） */
+.no-scrollbar { scrollbar-width: none; }
+
+/* Markdown 回答的排版 */
+.prose-answer > :first-child { margin-top: 0; }
+.prose-answer p { margin: 0.6em 0; }
+.prose-answer h1, .prose-answer h2, .prose-answer h3 { font-weight: 600; margin: 1em 0 0.4em; }
+.prose-answer h1 { font-size: 1.3em; }
+.prose-answer h2 { font-size: 1.15em; }
+.prose-answer h3 { font-size: 1.05em; }
+.prose-answer ul, .prose-answer ol { margin: 0.5em 0; padding-left: 1.5em; }
+.prose-answer ul { list-style: disc; }
+.prose-answer ol { list-style: decimal; }
+.prose-answer li { margin: 0.2em 0; }
+.prose-answer a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.prose-answer strong { font-weight: 600; }
+.prose-answer blockquote { border-left: 3px solid var(--border-strong); padding-left: 0.9em; color: var(--muted); margin: 0.6em 0; }
+.prose-answer code { font-family: var(--font-mono); font-size: 0.88em; padding: 0.15em 0.35em; border-radius: 5px; background: var(--hover); }
+.prose-answer pre { font-family: var(--font-mono); font-size: 0.85em; background: var(--hover); border: 1px solid var(--border); border-radius: 10px; padding: 0.8em 1em; overflow-x: auto; margin: 0.7em 0; }
+.prose-answer pre code { background: none; padding: 0; }
+.prose-answer table { border-collapse: collapse; margin: 0.7em 0; font-size: 0.92em; }
+.prose-answer th, .prose-answer td { border: 1px solid var(--border); padding: 0.35em 0.7em; }
+.prose-answer hr { border-color: var(--border); margin: 1em 0; }
+
+/* 流式输出时的光标 */
+.caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  border-radius: 2px;
+  background: var(--foreground);
+  animation: caret-blink 1s steps(2) infinite;
+}
+/* 光标紧跟在最后一段文字后面 */
+.prose-answer.is-streaming > p:last-of-type { display: inline; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+
+/* "正在检索…" 这类进行中步骤的微光效果 */
+.shimmer span {
+  background: linear-gradient(90deg, var(--muted) 30%, var(--foreground) 50%, var(--muted) 70%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 1.8s linear infinite;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* 客服"正在输入"的三个点 */
+.typing-dots { display: inline-flex; gap: 4px; padding: 6px 0; }
+.typing-dots span { width: 6px; height: 6px; border-radius: 9999px; background: var(--muted); animation: typing 1.2s infinite ease-in-out; }
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typing { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
