@@ -1,0 +1,10 @@
+{
+  "name": "unitypackage-viewer",
+  "private": true,
+  "type": "module",
+  "description": "离线单文件 .unitypackage 预览工具",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}
